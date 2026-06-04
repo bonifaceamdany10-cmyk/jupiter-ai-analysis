@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Venus AI Analysis</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        input {
+            padding: 12px;
+            width: 250px;
+        }
+
+        button {
+            padding: 12px;
+            margin-left: 10px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .box {
+            margin-top: 20px;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 700px;
+            margin: auto;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📊 Venus AI Analysis</h1>
+
+<input id="symbol" placeholder="XAUUSD / EURUSD">
+<button onclick="run()">Analyze</button>
+
+<div id="output" class="box"></div>
+
+<script>
+function run() {
+
+    let symbol = document.getElementById("symbol").value;
+
+    fetch("/analyze", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({symbol: symbol})
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        let reasons = data.reason.map(r => "• " + r).join("<br>");
+
+        document.getElementById("output").innerHTML =
+        "<b>ASSET:</b> " + data.asset + "<br><br>" +
+        "<b>BIAS:</b> " + data.bias + "<br>" +
+        "<b>CONFIDENCE:</b> " + data.confidence + "%<br><br>" +
+        "<b>STRUCTURE:</b> " + data.structure + "<br>" +
+        "<b>LIQUIDITY:</b> " + data.liquidity + "<br>" +
+        "<b>SESSION:</b> " + data.session + "<br><br>" +
+        "<b>REASONS:</b><br>" + reasons;
+
+    });
+
+}
+</script>
+
+</body>
+</html>
